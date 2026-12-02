@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taph Graphic T-shirt</title>
+<meta name="description" content="T-shirts graphiques Taph Graphic. Commande directe sur WhatsApp.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Graduate&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<header>
+  <img src="images/logo.png" alt="Logo Taph Graphic T-shirt">
+  <h1><span class="r">T</span>aph <span class="r">G</span>raphic T-shirt</h1>
+</header>
+
+<main>
+  <div class="grille" id="grille"></div>
+</main>
+
+<footer>
+  <img src="images/logo.png" alt="">
+  <div class="contacts">
+    <a class="wa" id="lien-wa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A9 9 0 1 1 8 19.5z"/><g transform="translate(6.6 6.6) scale(.45)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-width="3.2"/></g></svg>
+      <span id="num-affiche">WhatsApp</span>
+    </a>
+    <a class="tt" id="lien-tt" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M13 3a5 5 0 0 0 5 5"/></svg>
+      TikTok
+    </a>
+    <a class="ig" id="lien-ig" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+      Instagram
+    </a>
+  </div>
+  <small>© Taph Graphic T-shirt</small>
+</footer>
+
+<script>
+  /* ====== À MODIFIER ====== */
+  // Ton numéro WhatsApp : indicatif + numéro, sans + ni espaces (ex : 221771234567)
+  var NUMERO_WHATSAPP = "221785362123";
+  // Texte affiché dans le footer à côté de l'icône WhatsApp
+  var NUMERO_AFFICHE = "WhatsApp";
+  // Tes comptes (remplace TON_COMPTE par ton nom d'utilisateur, sans @)
+  var LIEN_TIKTOK = "https://www.tiktok.com/taphgraphic-tshirt";
+  var LIEN_INSTAGRAM = "https://www.instagram.com/taphafoot12";
+
+  // Tes t-shirts : nom, prix et photo (dans le dossier images)
+  var PRODUITS = [
+    { nom: "T-SHIRT IMPOSÉ NOIR",           prix: "10.000F", photo: "images/tshirt-impose.png" },
+    { nom: "T-SHIRT PRINCE BOU YOFF NOIR",            prix: "10.000F", photo: "images/tshirt-princebouyoffnoir.png" },
+    { nom: "T-SHIRT TEK ADA AM ROI",         prix: "10.000F", photo: "images/tshirt-tekadaamroi.png" },
+    { nom: "T-SHIRT ADA SENEGAL",  prix: "10.000F", photo: "images/tshirt-adasenegal.png" },
+    { nom: "T-SHIRT JARAAFU NDAKAROU",   prix: "9.000F", photo: "images/tshirt-jaraafundakarou.png" },
+    { nom: "T-SHIRT PRINCE BOU YOFF BLANC",           prix: "10.000F", photo: "images/tshirt-princebouyoffblanc.png" }
+  ];
+  /* ======================== */
+
+  var ICONE_WA = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A9 9 0 1 1 8 19.5z"/><g transform="translate(6.6 6.6) scale(.45)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-width="3.2"/></g></svg>';
+
+  function lienCommande(p) {
+    var urlPhoto = new URL(p.photo, window.location.href).href;
+    var message =
+      "Bonjour, je souhaite commander :\n" +
+      p.nom + "\n" +
+      "Prix : " + p.prix + "\n" +
+      "Photo : " + urlPhoto;
+    return "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(message);
+  }
+
+  var grille = document.getElementById("grille");
+  PRODUITS.forEach(function (p) {
+    var carte = document.createElement("article");
+    carte.className = "carte";
+
+    var cadre = document.createElement("div");
+    cadre.className = "cadre";
+    var img = document.createElement("img");
+    img.src = p.photo;
+    img.alt = p.nom;
+    img.loading = "lazy";
+    cadre.appendChild(img);
+
+    var nom = document.createElement("h2");
+    nom.className = "nom";
+    nom.textContent = p.nom;
+
+    var bas = document.createElement("div");
+    bas.className = "bas";
+    var prix = document.createElement("span");
+    prix.className = "prix";
+    prix.textContent = p.prix;
+    var bouton = document.createElement("a");
+    bouton.className = "commander";
+    bouton.href = lienCommande(p);
+    bouton.target = "_blank";
+    bouton.rel = "noopener";
+    bouton.setAttribute("aria-label", "Commander " + p.nom + " sur WhatsApp");
+    bouton.innerHTML = "COMMANDER " + ICONE_WA;
+    bas.appendChild(prix);
+    bas.appendChild(bouton);
+
+    carte.appendChild(cadre);
+    carte.appendChild(nom);
+    carte.appendChild(bas);
+    grille.appendChild(carte);
+  });
+
+  document.getElementById("lien-wa").href = "https://wa.me/" + NUMERO_WHATSAPP;
+  document.getElementById("num-affiche").textContent = NUMERO_AFFICHE;
+  document.getElementById("lien-tt").href = LIEN_TIKTOK;
+  document.getElementById("lien-ig").href = LIEN_INSTAGRAM;
+</script>
+</body>
+</html>
